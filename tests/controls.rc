@@ -1,0 +1,19 @@
+#include <windows.h>
+
+// Row layout for the subitem tests. SS_SUNKEN means visible, SS_NOTIFY means clickable.
+200 DIALOGEX 0, 0, 200, 20
+STYLE WS_CHILD
+FONT 8, "Segoe UI"
+BEGIN
+  CONTROL "first", 11, "STATIC", SS_NOTIFY | SS_SUNKEN, 0, 0, 40, 20
+  CONTROL "second", 12, "STATIC", SS_NOTIFY | SS_SUNKEN, 50, 0, 40, 20
+  CONTROL "plain", 13, "STATIC", SS_SUNKEN, 100, 0, 40, 20
+END
+
+// A right-aligned subitem moves with the end of the row.
+201 DIALOGEX 0, 0, 200, 20
+STYLE WS_CHILD
+FONT 8, "Segoe UI"
+BEGIN
+  CONTROL "right", 11, "STATIC", SS_RIGHT | SS_SUNKEN, 140, 0, 50, 20
+END

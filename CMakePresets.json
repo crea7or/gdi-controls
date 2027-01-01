@@ -1,0 +1,32 @@
+{
+  "version": 6,
+  "cmakeMinimumRequired": { "major": 3, "minor": 25, "patch": 0 },
+  "configurePresets": [
+    {
+      "name": "x64",
+      "displayName": "Visual Studio 2022, x64",
+      "generator": "Visual Studio 17 2022",
+      "architecture": "x64",
+      "binaryDir": "${sourceDir}/build/${presetName}",
+      "installDir": "${sourceDir}/build/${presetName}/install",
+      "cacheVariables": { "CMAKE_COMPILE_WARNING_AS_ERROR": "ON" }
+    },
+    { "name": "x86", "displayName": "Visual Studio 2022, x86", "inherits": "x64", "architecture": "Win32" },
+    {
+      "name": "asan",
+      "displayName": "Visual Studio 2022, x64 with AddressSanitizer",
+      "inherits": "x64",
+      "cacheVariables": { "GDI_CONTROLS_ASAN": "ON" }
+    }
+  ],
+  "buildPresets": [
+    { "name": "x64", "configurePreset": "x64", "configuration": "Release" },
+    { "name": "x86", "configurePreset": "x86", "configuration": "Release" },
+    { "name": "asan", "configurePreset": "asan", "configuration": "Release" }
+  ],
+  "testPresets": [
+    { "name": "x64", "configurePreset": "x64", "configuration": "Release", "output": { "outputOnFailure": true } },
+    { "name": "x86", "configurePreset": "x86", "configuration": "Release", "output": { "outputOnFailure": true } },
+    { "name": "asan", "configurePreset": "asan", "configuration": "Release", "output": { "outputOnFailure": true } }
+  ]
+}

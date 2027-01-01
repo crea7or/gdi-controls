@@ -1,0 +1,17 @@
+#pragma once
+
+#include "base_control.h"
+#include "color_brush.h"
+#include "composite_checkbox_control.h"
+#include "composite_link_control.h"
+#include "edit_control.h"
+#include "frame_control.h"
+#include "layered_static_control.h"
+#include "link_control.h"
+#include "list_control.h"
+#include "text_item.h"
+#include "tree_control.h"
+#include "png_image.h"
+#include "progress_control.h"
+#include "rect_button_control.h"
+#include "static_control.h"

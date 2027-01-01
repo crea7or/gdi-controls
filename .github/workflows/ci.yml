@@ -1,0 +1,42 @@
+name: CI
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: windows-2022
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        preset: [x64, x86, asan]
+    steps:
+      - uses: actions/checkout@v4
+      - run: cmake --preset ${{ matrix.preset }}
+      - run: cmake --build --preset ${{ matrix.preset }} --parallel
+      - run: ctest --preset ${{ matrix.preset }}
+  package:
+    runs-on: windows-2022
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - name: Use the source tree
+        run: |
+          cmake -S tests/consumer -B build/consumer
+          cmake --build build/consumer --config Release --parallel
+          ./build/consumer/Release/consumer.exe
+      - name: Use the installed package
+        run: |
+          cmake --preset x64 -DBUILD_TESTING=OFF
+          cmake --build --preset x64 --target gdi_controls gallery --parallel
+          cmake --install build/x64 --config Release
+          cmake -S tests/consumer -B build/package -DGDI_USE_PACKAGE=ON -DCMAKE_PREFIX_PATH="$PWD/build/x64/install"
+          cmake --build build/package --config Release --parallel
+          ./build/package/Release/consumer.exe
